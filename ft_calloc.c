@@ -20,7 +20,7 @@ void	*ft_calloc(size_t count, size_t size)
 	if (count == 0 || size == 0)
 		return (malloc(0));
 	total = count * size;
-	if (total / count != size)
+	if (count != 0 && total / count != size)
 		return (NULL);
 	ptr = malloc(total);
 	if (!ptr)

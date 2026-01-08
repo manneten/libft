@@ -14,7 +14,10 @@
 
 void	ft_putnbr_fd(int n, int fd)
 {
+	char	buffer[12];
 	long	nbr;
+	int		i;
+	int		j;
 
 	nbr = n;
 	if (nbr < 0)
@@ -22,7 +25,15 @@ void	ft_putnbr_fd(int n, int fd)
 		ft_putchar_fd('-', fd);
 		nbr = -nbr;
 	}
-	if (nbr >= 10)
-		ft_putnbr_fd(nbr / 10, fd);
-	ft_putchar_fd((nbr % 10) + '0', fd);
+	i = 0;
+	if (nbr == 0)
+		buffer[i++] = '0';
+	while (nbr > 0)
+	{
+		buffer[i++] = (nbr % 10) + '0';
+		nbr /= 10;
+	}
+	j = i - 1;
+	while (j >= 0)
+		ft_putchar_fd(buffer[j--], fd);
 }
